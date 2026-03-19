@@ -1,38 +1,31 @@
 package com.bxv.store;
 
-import com.bxv.store.notifications.NotificationManager;
-import com.bxv.store.order.OrderService;
-import com.bxv.store.userregistration.NotificationService;
-import com.bxv.store.userregistration.User;
-import com.bxv.store.userregistration.UserService;
+import com.bxv.store.entities.User;
+import com.bxv.store.repositories.UserRepository;
+import com.bxv.store.services.ProductService;
+import com.bxv.store.services.UserService;
+import com.bxv.store.services.WishListService;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.ConfigurableApplicationContext;
 
 @SpringBootApplication
 public class StoreApplication {
 
     public static void main(String[] args) {
-        ConfigurableApplicationContext context = SpringApplication.run(StoreApplication.class, args);
-        // var orderService = context.getBean(OrderService.class);
-        // orderService.setPaymentService(new StripePaymentService());
-        // orderService.placeOrder();
+        ApplicationContext context = SpringApplication.run(StoreApplication.class, args);
+        // var userService = context.getBean(UserService.class);
+        // userService.persistRelated();
+        // userService.deleteRelated();
 
-        // var notificationService = context.getBean(NotificationManager.class);
-        // notificationService.sendMessage("Hello world");
+        var productService = context.getBean(ProductService.class);
+        // productService.persistNewProduct();
+        // productService.persistNewProductToExistingCategory();
+        productService.deleteAProduct();
 
-        // var resource = context.getBean(HeavyResource.class);
+        var wishListService = context.getBean(WishListService.class);
+        // wishListService.addAllProductsToWishList();
 
-        var userService = context.getBean(UserService.class);
-        User user1 = new User("Biju", "b@b.com", "pwd**");
-        User user2 = new User("Biju", "b@b.com", "pwd**");
-        User user3 = new User("Biju", "b3@b.com", "pwd**");
-        userService.registerUser(user1);
-        userService.registerUser(user2);
-        userService.registerUser(user3);
-
-//        context.close();
     }
 
 }
