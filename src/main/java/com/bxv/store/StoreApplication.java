@@ -1,7 +1,5 @@
 package com.bxv.store;
 
-import com.bxv.store.entities.User;
-import com.bxv.store.repositories.UserRepository;
 import com.bxv.store.services.ProductService;
 import com.bxv.store.services.UserService;
 import com.bxv.store.services.WishListService;
