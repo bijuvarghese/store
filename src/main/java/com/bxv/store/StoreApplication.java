@@ -14,14 +14,20 @@ public class StoreApplication {
 
     public static void main(String[] args) {
         ApplicationContext context = SpringApplication.run(StoreApplication.class, args);
-        // var userService = context.getBean(UserService.class);
+        var userService = context.getBean(UserService.class);
         // userService.persistRelated();
         // userService.deleteRelated();
-
+        // userService.updateProductPrices();
+        // userService.updateProductName();
+        // userService.fetchProducts();
+        // userService.fetchUserByEmail();
+        // userService.fetchUsers();
+        // userService.fetchProductsWithPrice();
         var productService = context.getBean(ProductService.class);
         // productService.persistNewProduct();
         // productService.persistNewProductToExistingCategory();
-        productService.deleteAProduct();
+        // productService.deleteAProduct();
+
 
         var wishListService = context.getBean(WishListService.class);
         // wishListService.addAllProductsToWishList();
