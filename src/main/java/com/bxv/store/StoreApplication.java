@@ -18,9 +18,18 @@ public class StoreApplication {
         // userService.updateProductPrices();
         // userService.updateProductName();
         // userService.fetchProducts();
+        // userService.fetchProductsByCriteria();
+        // userService.fetchProductsBySpecification("titan", null, null);
+        // userService.fetchSortedProducts();
+        // userService.fetchPaginatedProducts(0, 10);
+        // userService.findProductsByCategory();
+        userService.findProductsByCategorySpecification();
+
         // userService.fetchUserByEmail();
         // userService.fetchUsers();
         // userService.fetchProductsWithPrice();
+        // userService.fetchProfilesWithLoyaltyPointsInRange();
+        // userService.fetchProfilesWithLoyaltyPointsGreaterThan();
         var productService = context.getBean(ProductService.class);
         // productService.persistNewProduct();
         // productService.persistNewProductToExistingCategory();
